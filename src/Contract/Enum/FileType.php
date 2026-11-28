@@ -3,6 +3,7 @@
 namespace OneToMany\DataUri\Contract\Enum;
 
 use function array_key_exists;
+use function explode;
 use function in_array;
 use function is_file;
 use function is_object;
@@ -68,9 +69,9 @@ enum FileType
             return $fileType;
         }
 
-        if ('' !== $type = trim($type)) {
-            $type = strtolower($type);
+        $type = strtolower(trim(explode(';', $type, 2)[0]));
 
+        if ('' !== $type) {
             $fileType = match ($type) {
                 'audio/aac' => self::Aac,
                 'audio/aiff' => self::Aiff,

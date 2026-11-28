@@ -32,7 +32,6 @@ use function sprintf;
 use function stream_get_contents;
 use function stream_get_wrappers;
 use function strlen;
-use function strtolower;
 use function sys_get_temp_dir;
 use function trim;
 
@@ -237,7 +236,9 @@ final class DataDecoder
         string|FileType $type,
         ?string $name = null,
     ): TemporaryFileInterface {
-        return $this->decode(sprintf('data:%s;base64,%s', $type instanceof FileType ? $type->getFormat() : strtolower($type), (string) $data), $type, $name);
+        $type = FileType::createFromType($type);
+
+        return $this->decode(sprintf('data:%s;base64,%s', $type->getFormat(), (string) $data), $type, $name);
     }
 
     public function decodeText(
