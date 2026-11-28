@@ -19,18 +19,18 @@
         "ext-ctype": "*",
         "ext-fileinfo": "*",
         "ext-mbstring": "*",
-        "symfony/config": "^7.2|^8.0|^8.1",
-        "symfony/console": "^7.2|^8.0|^8.1",
-        "symfony/dependency-injection": "^7.2|^8.0|^8.1",
-        "symfony/filesystem": "^7.2|^8.0|^8.1",
-        "symfony/http-kernel": "^7.2|^8.0|^8.1",
-        "symfony/serializer": "^7.2|^8.0|^8.1"
+        "symfony/config": "^7.2|^8.0|^8.1|^8.2",
+        "symfony/console": "^7.2|^8.0|^8.1|^8.2",
+        "symfony/dependency-injection": "^7.2|^8.0|^8.1|^8.2",
+        "symfony/filesystem": "^7.2|^8.0|^8.1|^8.2",
+        "symfony/http-kernel": "^7.2|^8.0|^8.1|^8.2",
+        "symfony/serializer": "^7.2|^8.0|^8.1|^8.2"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.93",
+        "friendsofphp/php-cs-fixer": "^3.95",
         "mikey179/vfsstream": "^1.6",
-        "phpstan/phpstan": "^2.1.55",
-        "phpunit/phpunit": "^13.1.11"
+        "phpstan/phpstan": "^2.3",
+        "phpunit/phpunit": "^13.4"
     },
     "replace": {
         "1tomany/data-uri-bundle": "*"

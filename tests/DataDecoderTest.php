@@ -220,14 +220,22 @@ final class DataDecoderTest extends TestCase
         return $provider;
     }
 
-    public function testDecodingBase64DataRequiresValidFormat(): void
+    public function testDecodingBase64DataWithUnknownFormatCreatesOtherType(): void
     {
-        $format = 'invalid_mime_type';
+        $file = new DataDecoder()->decodeBase64('SGVsbG8sIHdvcmxkIQ==', 'invalid_mime_type');
 
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessageIsOrContains('Opening a stream to decode the data failed.');
+        $this->assertFileExists($file->getPath());
+        $this->assertEquals(13, $file->getSize());
+        $this->assertSame(FileType::Other, $file->getType());
+    }
 
-        new DataDecoder()->decodeBase64('SGVsbG8sIHdvcmxkIQ==', $format);
+    public function testDecodingBase64DataRemovesFormatParameters(): void
+    {
+        $file = new DataDecoder()->decodeBase64('SGVsbG8sIHdvcmxkIQ==', 'Text/Plain; charset=UTF-8, foo');
+
+        $this->assertFileExists($file->getPath());
+        $this->assertEquals(13, $file->getSize());
+        $this->assertSame(FileType::Txt, $file->getType());
     }
 
     /**

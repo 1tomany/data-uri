@@ -13,8 +13,10 @@ use PHPUnit\Framework\TestCase;
 final class FileTypeTest extends TestCase
 {
     #[DataProvider('providerTypeAndFileType')]
-    public function testCreatingFromType(?string $type, FileType $fileType): void
-    {
+    public function testCreatingFromType(
+        ?string $type,
+        FileType $fileType,
+    ): void {
         $this->assertSame($fileType, FileType::createFromType($type));
     }
 
@@ -74,14 +76,25 @@ final class FileTypeTest extends TestCase
             ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', FileType::Xlsx],
             ['application/xml', FileType::Xml],
             ['application/zip', FileType::Zip],
+            [' text/plain ', FileType::Txt],
+            ['text/plain;charset=utf-8', FileType::Txt],
+            ['text/plain; charset=UTF-8', FileType::Txt],
+            ['TEXT/HTML ; CHARSET=ISO-8859-1', FileType::Html],
+            ['text/markdown; charset=utf-8; variant=GFM', FileType::Markdown],
+            ['image/png;name=php-logo.png', FileType::Png],
+            ['application/json;', FileType::Json],
+            [';charset=utf-8', FileType::Other],
+            [' ; ', FileType::Other],
         ];
 
         return $provider;
     }
 
     #[DataProvider('providerPathWithShortExtensionAndFileType')]
-    public function testCreatingFromPathWithShortExtension(string $path, FileType $fileType): void
-    {
+    public function testCreatingFromPathWithShortExtension(
+        string $path,
+        FileType $fileType,
+    ): void {
         $this->assertSame($fileType, FileType::createFromPath($path));
     }
 
@@ -99,8 +112,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndName')]
-    public function testGettingName(FileType $fileType, string $name): void
-    {
+    public function testGettingName(
+        FileType $fileType,
+        string $name,
+    ): void {
         $this->assertEquals($name, $fileType->getName());
     }
 
@@ -158,8 +173,10 @@ final class FileTypeTest extends TestCase
      * @param ?non-empty-lowercase-string $extension
      */
     #[DataProvider('providerFileTypeAndExtension')]
-    public function testGettingExtension(FileType $fileType, ?string $extension): void
-    {
+    public function testGettingExtension(
+        FileType $fileType,
+        ?string $extension,
+    ): void {
         $this->assertEquals($extension, $fileType->getExtension());
     }
 
@@ -217,8 +234,10 @@ final class FileTypeTest extends TestCase
      * @param non-empty-lowercase-string $format
      */
     #[DataProvider('providerFileTypeAndFormat')]
-    public function testGettingFormat(FileType $fileType, string $format): void
-    {
+    public function testGettingFormat(
+        FileType $fileType,
+        string $format,
+    ): void {
         $this->assertEquals($format, $fileType->getFormat());
     }
 
@@ -273,8 +292,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndIsAudio')]
-    public function testIsAudio(FileType $fileType, bool $isAudio): void
-    {
+    public function testIsAudio(
+        FileType $fileType,
+        bool $isAudio,
+    ): void {
         $this->assertSame($isAudio, $fileType->isAudio());
     }
 
@@ -329,8 +350,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndIsBinary')]
-    public function testIsBinary(FileType $fileType, bool $isBinary): void
-    {
+    public function testIsBinary(
+        FileType $fileType,
+        bool $isBinary,
+    ): void {
         $this->assertSame($isBinary, $fileType->isBinary());
     }
 
@@ -385,8 +408,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndIsDocument')]
-    public function testIsDocument(FileType $fileType, bool $isDocument): void
-    {
+    public function testIsDocument(
+        FileType $fileType,
+        bool $isDocument,
+    ): void {
         $this->assertSame($isDocument, $fileType->isDocument());
     }
 
@@ -441,8 +466,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndIsImage')]
-    public function testIsImage(FileType $fileType, bool $isImage): void
-    {
+    public function testIsImage(
+        FileType $fileType,
+        bool $isImage,
+    ): void {
         $this->assertSame($isImage, $fileType->isImage());
     }
 
@@ -497,8 +524,10 @@ final class FileTypeTest extends TestCase
     }
 
     #[DataProvider('providerFileTypeAndIsText')]
-    public function testIsText(FileType $fileType, bool $isText): void
-    {
+    public function testIsText(
+        FileType $fileType,
+        bool $isText,
+    ): void {
         $this->assertSame($isText, $fileType->isText());
     }
 

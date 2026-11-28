@@ -308,8 +308,10 @@ class TemporaryFile implements TemporaryFileInterface
      * @throws DomainException when the base directory is not an absolute path
      * @throws DomainException when the path is not a direct child of the base directory
      */
-    private function validateBase(string $path, ?string $base): ?string
-    {
+    private function validateBase(
+        string $path,
+        ?string $base,
+    ): ?string {
         if (null === $base) {
             return null;
         }
@@ -357,8 +359,11 @@ class TemporaryFile implements TemporaryFileInterface
      *
      * @throws DomainException when the length of the hash is too short
      */
-    private function generateKey(string $hash, ?string $base, string $name): string
-    {
+    private function generateKey(
+        string $hash,
+        ?string $base,
+        string $name,
+    ): string {
         if (strlen($hash) < TemporaryFileInterface::MINIMUM_HASH_LENGTH) {
             throw new DomainException(sprintf('The length of the hash "%s" must be %d characters or more to generate a key.', $hash, TemporaryFileInterface::MINIMUM_HASH_LENGTH));
         }
