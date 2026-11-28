@@ -55,8 +55,9 @@ enum FileType
     case Zip;
     case Other;
 
-    public static function createFromType(string|self|null $type): self
-    {
+    public static function createFromType(
+        string|self|null $type,
+    ): self {
         if (is_object($type)) {
             return $type;
         }
