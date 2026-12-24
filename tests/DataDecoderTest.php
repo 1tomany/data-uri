@@ -62,7 +62,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(DomainException::class);
         $this->expectExceptionMessageIsOrContains('The data must be a non-NULL string or implement the "\Stringable" interface.');
 
-        new DataDecoder()->decode(null);
+        (void) new DataDecoder()->decode(null);
     }
 
     public function testDecodingDataRequiresNonEmptyData(): void
@@ -70,7 +70,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(DomainException::class);
         $this->expectExceptionMessageIsOrContains('The data cannot be empty.');
 
-        new DataDecoder()->decode(' ');
+        (void) new DataDecoder()->decode(' ');
     }
 
     public function testDecodingDataRequiresDataToNotBeDirectory(): void
@@ -78,7 +78,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(DomainException::class);
         $this->expectExceptionMessageIsOrContains('The data cannot be a directory.');
 
-        new DataDecoder()->decode(__DIR__);
+        (void) new DataDecoder()->decode(__DIR__);
     }
 
     public function testDecodingDataRequiresDataToNotContainNonPrintableBytes(): void
@@ -86,7 +86,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(DomainException::class);
         $this->expectExceptionMessageIsOrContains('The data cannot contain non-printable, control, or NULL-terminated characters.');
 
-        new DataDecoder()->decode(random_bytes(1024));
+        (void) new DataDecoder()->decode(random_bytes(1024));
     }
 
     public function testDecodingDataDataRequiresReadableFileToExist(): void
@@ -101,7 +101,7 @@ final class DataDecoderTest extends TestCase
         $this->expectExceptionMessageIsOrContains('The file "'.$file->url().'" is not readable.');
 
         $this->assertFileIsNotReadable($file->url());
-        new DataDecoder()->decode($file->url());
+        (void) new DataDecoder()->decode($file->url());
     }
 
     public function testDecodingDataRequiresValidDataUri(): void
@@ -109,7 +109,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessageIsOrContains('Opening a stream to decode the data failed.');
 
-        new DataDecoder()->decode('data:image/gif;base64,!R0lG**AQ/ABAIAAAAAAA++ACH5BAEAAAAALAA?AEAOw==');
+        (void) new DataDecoder()->decode('data:image/gif;base64,!R0lG**AQ/ABAIAAAAAAA++ACH5BAEAAAAALAA?AEAOw==');
     }
 
     public function testDecodingDataRequiresWritingDataToTemporaryFile(): void
@@ -120,7 +120,7 @@ final class DataDecoderTest extends TestCase
         $filesystem = $this->createMock(Filesystem::class);
         $filesystem->expects($this->once())->method('copy')->willThrowException(new IOException('Error'));
 
-        new DataDecoder($filesystem)->decode(__DIR__.'/../data/files/github-links.pdf');
+        (void) new DataDecoder($filesystem)->decode(__DIR__.'/../data/files/github-links.pdf');
     }
 
     public function testDecodingDataCanSetName(): void
@@ -283,7 +283,7 @@ final class DataDecoderTest extends TestCase
         $this->expectException(DomainException::class);
         $this->expectExceptionMessageIsOrContains('The type "'.$type->getName().'" is not text.');
 
-        new DataDecoder()->decodeText('Hello, world!', $type);
+        (void) new DataDecoder()->decodeText('Hello, world!', $type);
     }
 
     public function testDecodingTextDataGeneratesNameIfNameIsEmpty(): void

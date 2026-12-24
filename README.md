@@ -48,8 +48,6 @@ Each method returns an object that implements `OneToMany\DataUri\Contract\Record
 Files are written to a `1tomany-data-uri` directory inside the system's temporary directory. Pass a different root directory, which must be a writable absolute path, to the constructor to change this:
 
 ```php
-<?php
-
 $dataDecoder = new DataDecoder(rootDirectory: '/path/to/directory');
 ```
 
@@ -163,6 +161,17 @@ $path = $dataDecoder->decode('/path/to/file.pdf')->detach()->getPath();
 
 After calling `detach()`, `delete()` has no effect.
 
+> [!WARNING]
+> Assign the returned object to a variable for as long as you need the file. Without `detach()`, chaining a method such as `getPath()` returns the path of a file that has already been deleted:
+>
+> ```php
+> $path = $dataDecoder->decode('/path/to/file.pdf')->getPath();
+>
+> file_exists($path); // false
+> ```
+
+The `DataDecoder` methods use the `#[\NoDiscard]` attribute, so PHP triggers a warning if the returned object is not used. Cast the call to `(void)` if this is intentional.
+
 ## Error Handling
 
 All exceptions thrown by this library implement `OneToMany\DataUri\Contract\Exception\ExceptionInterface`:
@@ -213,9 +222,9 @@ Temporary files are normalized to their name, size, and MIME type:
 
 ```json
 {
-    "name": "hello.txt",
-    "size": 13,
-    "format": "text/plain"
+  "name": "hello.txt",
+  "size": 13,
+  "format": "text/plain"
 }
 ```
 
