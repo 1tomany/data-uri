@@ -230,10 +230,10 @@ Temporary files are normalized to their name, size, and MIME type:
 
 ### Console
 
-Use the `onetomany:data-uri:encode-file` command to output a file as a base64 encoded data URI:
+Use the `data-uri:encode-file` command to output a file as a base64 encoded data URI:
 
 ```sh
-php bin/console onetomany:data-uri:encode-file /path/to/file.png
+php bin/console data-uri:encode-file /path/to/file.png
 ```
 
 ## Examples

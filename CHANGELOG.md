@@ -11,4 +11,6 @@
     ```
 
 - Require version 8.2 or higher of the Symfony components. Previously, version 7.2 or higher was required.
+- Change `OneToMany\DataUri\Command\EncodeFileCommand` to an invokable command that uses the `#[AsCommand]` attribute and no longer extends `Symfony\Component\Console\Command\Command`.
+- Rename the `onetomany:data-uri:encode-file` command to `data-uri:encode-file`
 - Fix `OneToMany\DataUri\Serializer\TemporaryFileNormalizer` throwing an exception when denormalizing plaintext that contains `data:`. A string is now only decoded as a data URI when it starts with `data:`.
