@@ -10,7 +10,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(
     name: 'data-uri:encode-file',
-    description: 'Outputs a file as a base64 encoded data URL',
+    description: 'Outputs a file as a base64 encoded URI',
 )]
 final readonly class EncodeFileCommand
 {
