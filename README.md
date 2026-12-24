@@ -230,7 +230,7 @@ Temporary files are normalized to their name, size, and MIME type:
 
 ### Console
 
-Use the `data-uri:encode-file` command to output a file as a base64 encoded URI:
+Use the `data-uri:encode-file` command to output a file as a base64 encoded data URI:
 
 ```sh
 php bin/console data-uri:encode-file /path/to/file.png

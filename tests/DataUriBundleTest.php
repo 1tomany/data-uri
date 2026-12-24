@@ -66,7 +66,7 @@ final class DataUriBundleTest extends TestCase
         $application->setCommandLoader($commandLoader);
 
         $command = $application->find('data-uri:encode-file');
-        $this->assertSame('Outputs a file as a base64 encoded data URL', $command->getDescription());
+        $this->assertSame('Outputs a file as a base64 encoded data URI', $command->getDescription());
 
         $commandTester = new CommandTester($command);
 
