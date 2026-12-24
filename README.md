@@ -48,6 +48,8 @@ Each method returns an object that implements `OneToMany\DataUri\Contract\Record
 Files are written to a `1tomany-data-uri` directory inside the system's temporary directory. Pass a different root directory, which must be a writable absolute path, to the constructor to change this:
 
 ```php
+<?php
+
 $dataDecoder = new DataDecoder(rootDirectory: '/path/to/directory');
 ```
 
@@ -205,7 +207,7 @@ final readonly class DecodeData
 
 The bundle registers `OneToMany\DataUri\Serializer\TemporaryFileNormalizer` with Symfony's Serializer component.
 
-Properties with the type `TemporaryFileInterface` can be denormalized from a data URI, an HTTP or HTTPS URL, or a Symfony `File` or `UploadedFile` object. Any other string, including a file path, is treated as plaintext unless it contains `data:`.
+Properties with the type `TemporaryFileInterface` can be denormalized from a data URI, an HTTP or HTTPS URL, or a Symfony `File` or `UploadedFile` object. Any other string, including a file path, is treated as plaintext.
 
 Temporary files are normalized to their name, size, and MIME type:
 
