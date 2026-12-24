@@ -83,6 +83,7 @@ final class DataDecoder
         $this->rootDirectory = $rootDirectory;
     }
 
+    #[\NoDiscard('the temporary file is deleted when the returned object is destructed')]
     public function decode(
         mixed $data,
         string|FileType|null $type = null,
@@ -231,6 +232,7 @@ final class DataDecoder
         return new TemporaryFile($filePath, $fileBase, basename($filePath), $fileSize, $fileType);
     }
 
+    #[\NoDiscard('the temporary file is deleted when the returned object is destructed')]
     public function decodeBase64(
         ?string $data,
         string|FileType $type,
@@ -241,6 +243,7 @@ final class DataDecoder
         return $this->decode(sprintf('data:%s;base64,%s', $type->getFormat(), (string) $data), $type, $name);
     }
 
+    #[\NoDiscard('the temporary file is deleted when the returned object is destructed')]
     public function decodeText(
         ?string $text,
         string|FileType $type = FileType::Txt,
@@ -257,6 +260,7 @@ final class DataDecoder
         return $this->decodeBase64(base64_encode((string) $text), $type, $name);
     }
 
+    #[\NoDiscard('the temporary file is deleted when the returned object is destructed')]
     public function fromMarkdown(
         ?string $markdown,
         ?string $name = null,

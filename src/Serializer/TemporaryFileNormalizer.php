@@ -16,6 +16,7 @@ use function get_debug_type;
 use function is_a;
 use function is_array;
 use function is_string;
+use function ltrim;
 use function sprintf;
 use function stripos;
 
@@ -185,6 +186,6 @@ final readonly class TemporaryFileNormalizer implements DenormalizerInterface, N
             return false;
         }
 
-        return false === stripos($data, 'data:');
+        return 0 !== stripos(ltrim($data), 'data:');
     }
 }

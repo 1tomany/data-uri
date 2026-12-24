@@ -10,7 +10,6 @@ use Random\Randomizer;
 
 use function array_filter;
 use function array_values;
-use function assert;
 use function basename;
 use function implode;
 use function pathinfo;
@@ -38,18 +37,19 @@ final readonly class FilenameHelper
     /**
      * @return non-empty-string
      *
-     * @throws DomainException when the length is not positive
-     * @throws DomainException when the length is too long
+     * @throws DomainException when the filename length is not positive
+     * @throws DomainException when the filename length is too long
      * @throws RuntimeException when generating a sufficiently random name fails
+     * @throws RuntimeException when an empty filename is generated
      */
     public static function generate(int $length): string
     {
         if ($length < 1) {
-            throw new DomainException('The length must be positive.');
+            throw new DomainException('The filename length must be positive.');
         }
 
         if ($length > self::MAXIMUM_GENERATED_LENGTH) {
-            throw new DomainException(sprintf('The length must be less than or equal to %d.', self::MAXIMUM_GENERATED_LENGTH));
+            throw new DomainException(sprintf('The filename length must be less than or equal to %d.', self::MAXIMUM_GENERATED_LENGTH));
         }
 
         try {
@@ -58,7 +58,9 @@ final readonly class FilenameHelper
             throw new RuntimeException('Generating a sufficiently random filename failed.', previous: $e);
         }
 
-        assert('' !== $filename, 'An empty filename was generated.');
+        if ('' === $filename = trim($filename)) {
+            throw new RuntimeException('An empty filename was generated.');
+        }
 
         return $filename;
     }
@@ -66,7 +68,7 @@ final readonly class FilenameHelper
     /**
      * @return ?non-empty-string
      *
-     * @throws DomainException when the normalized filename is greater than PHP_MAXPATHLEN characters
+     * @throws DomainException when the normalized filename is greater than `PHP_MAXPATHLEN` characters
      */
     public static function normalize(?string $filename): ?string
     {

@@ -74,6 +74,22 @@ final class TemporaryFileNormalizerTest extends TestCase
         $this->assertEquals('Hello, world!', $file->read());
     }
 
+    public function testDenormalizingTextContainingDataScheme(): void
+    {
+        $file = new TemporaryFileNormalizer()->denormalize('Here is the data: Hello, world!', TemporaryFileInterface::class);
+
+        $this->assertTrue($file->getType()->isTxt());
+        $this->assertEquals('Here is the data: Hello, world!', $file->read());
+    }
+
+    public function testDenormalizingDataUriWithLeadingWhitespace(): void
+    {
+        $file = new TemporaryFileNormalizer()->denormalize(' data:text/plain;base64,SGVsbG8sIHdvcmxkIQ==', TemporaryFileInterface::class);
+
+        $this->assertTrue($file->getType()->isTxt());
+        $this->assertEquals('Hello, world!', $file->read());
+    }
+
     public function testDenormalizingDataUri(): void
     {
         $file = new TemporaryFileNormalizer()->denormalize('data:text/plain;base64,SGVsbG8sIHdvcmxkIQ==', TemporaryFileInterface::class);

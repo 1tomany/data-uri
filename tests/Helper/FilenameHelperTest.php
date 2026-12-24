@@ -19,7 +19,7 @@ final class FilenameHelperTest extends TestCase
     public function testGeneratingFilenameRequiresNonZeroLength(): void
     {
         $this->expectException(DomainException::class);
-        $this->expectExceptionMessageIs('The length must be positive.');
+        $this->expectExceptionMessageIs('The filename length must be positive.');
 
         FilenameHelper::generate(0);
     }
@@ -30,7 +30,7 @@ final class FilenameHelperTest extends TestCase
         $this->assertLessThan(1, $fileNameLength);
 
         $this->expectException(DomainException::class);
-        $this->expectExceptionMessageIs('The length must be positive.');
+        $this->expectExceptionMessageIs('The filename length must be positive.');
 
         FilenameHelper::generate($fileNameLength);
     }
@@ -43,7 +43,7 @@ final class FilenameHelperTest extends TestCase
         $this->assertGreaterThan($maximumLength, $filenameLength);
 
         $this->expectException(DomainException::class);
-        $this->expectExceptionMessageIs('The length must be less than or equal to '.$maximumLength.'.');
+        $this->expectExceptionMessageIs('The filename length must be less than or equal to '.$maximumLength.'.');
 
         FilenameHelper::generate($filenameLength);
     }
